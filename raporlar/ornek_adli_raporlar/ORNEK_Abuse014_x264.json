@@ -1,0 +1,167 @@
+{
+  "rapor_surumu": "1.0",
+  "inceleme_sorusu": "Bu güvenlik kamerası kaydında, tanımlı 13 suç türünden (ve Normal) hangisine ait bir olay görülmektedir? Görülüyorsa hangi karelere dayanmaktadır?",
+  "video_id": "Abuse014_x264",
+  "video_sha256": "8868a7d2241761f941d921f0590bcc072987aeeae6135b26e3f8bb207bdc6b65",
+  "kaynak": "ornek_hedef",
+  "yontem": [
+    "Kareler FFmpeg ile yeniden kodlama yapılmadan çözüldü; her karenin sunum zamanı (PTS) kaydedildi.",
+    "Kareler hareket analizi (MOG2) ve eşit aralıklı seçimle belirlendi; her kare SHA-256 ile mühürlendi.",
+    "Görsel-dil modeli önce yalnız görünen olguları kare numarasıyla yazdı (gözlem), sonra yalnız bu gözlemlere atıf yaparak olay türünü seçti (kanıt-önce şema). Atıfsız ifade kabul edilmez.",
+    "Kare no, PTS ve SHA-256 değerleri modelden değil, kare tablosundan eklenmiştir."
+  ],
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "adaptor": "",
+  "ayar_sha256": "c1d0dbac4a20376437aad2566d2a66ae8eec610c3ac0cd2ece0dabc4d39c4022",
+  "gozlemler": [
+    {
+      "no": "G1",
+      "id": "O1",
+      "metin_tr": "Yaşlı adam yürümeyi bıraktıktan sonra sol elini yeşil çöp kutusunun üzerine koyup sağ eliyle siyah kedi yavrusunu okşadı.",
+      "ceviri_kaynagi": "sozluk",
+      "metin_en": "After the old man stopped walking, he placed his left hand on the green trash can and stroked the black kitten with his right hand.",
+      "kareler": [
+        {
+          "kare_sirasi": 1,
+          "kare_no": 1260,
+          "pts_sn": 42.0
+        }
+      ],
+      "dogrulama": "yapilmadi",
+      "uzmana": false
+    },
+    {
+      "no": "G2",
+      "id": "O2",
+      "metin_tr": "Siyah bir araba sokaktan yüksek hızla geçti. Siyah kedi yavrusunu okşayan yaşlı adam sol eliyle çöp kutusunu açtı. Sağ eliyle siyah kedi yavrusunu kaldırıp çöp kutusuna attı. Sonra sol kolunu sallayarak ileri yürüdü.",
+      "ceviri_kaynagi": "sozluk",
+      "metin_en": "A black car ran past the street at high speed. The old man who was stroking the black kitten opened the trash can with his left hand. He lifted the black kitten with his right hand and threw it into the trash can. Then She swung her left arm and walked forward.",
+      "kareler": [
+        {
+          "kare_sirasi": 1,
+          "kare_no": 1260,
+          "pts_sn": 42.0
+        },
+        {
+          "kare_sirasi": 2,
+          "kare_no": 1305,
+          "pts_sn": 43.5
+        },
+        {
+          "kare_sirasi": 3,
+          "kare_no": 1350,
+          "pts_sn": 45.0
+        },
+        {
+          "kare_sirasi": 4,
+          "kare_no": 1380,
+          "pts_sn": 46.0
+        },
+        {
+          "kare_sirasi": 5,
+          "kare_no": 1428,
+          "pts_sn": 47.6
+        },
+        {
+          "kare_sirasi": 6,
+          "kare_no": 1440,
+          "pts_sn": 48.0
+        },
+        {
+          "kare_sirasi": 7,
+          "kare_no": 1500,
+          "pts_sn": 50.0
+        }
+      ],
+      "dogrulama": "yapilmadi",
+      "uzmana": false
+    }
+  ],
+  "degerlendirme": {
+    "olay_turu": "Abuse",
+    "olay_turu_tr": "İstismar / kötü muamele",
+    "model_onerisi": "Abuse",
+    "dayanak_gozlemler": [
+      "G1",
+      "G2"
+    ],
+    "guven": null,
+    "esik": null,
+    "emin_degilim": false,
+    "metin": "İncelenen kareler, G1, G2 numaralı gözlemlere dayanarak “İstismar / kötü muamele” olay türüyle uyumludur."
+  },
+  "sinirliliklar": [
+    "Rapor, videodan seçilen sınırlı sayıda kareye dayanır; kareler arasında kalan olaylar görülmemiş olabilir.",
+    "Gözlemler bir görsel-dil modeli tarafından üretilmiştir ve uzman incelemesinin yerini tutmaz.",
+    "Görüntüler düşük çözünürlüklüdür (320×240); kişi kimliği tespiti yapılmaz ve yapılamaz.",
+    "Olay türü, eğitim verisindeki 13 suç türü ve Normal sınıfıyla sınırlıdır; bu sınıfların dışındaki olaylar doğru adlandırılamaz.",
+    "Türkçe metin, İngilizce model çıktısının çevirisidir; kare no, PTS ve SHA-256 değerleri dilden bağımsızdır."
+  ],
+  "manifest": [
+    {
+      "kare_sirasi": 1,
+      "kare_no": 1260,
+      "pts_sn": 42.0,
+      "sha256": "fe3d3dcb1baec9b4c86e1024917f162e7808c60fb625e765c4e6cdabc8b91dc3",
+      "dosya": "veri/kareler/Abuse/Abuse014_x264/f001260.png"
+    },
+    {
+      "kare_sirasi": 2,
+      "kare_no": 1305,
+      "pts_sn": 43.5,
+      "sha256": "07a74877c883f8ca991ddacc806cabdc88065af1154e132a67444469fc1ef35a",
+      "dosya": "veri/kareler/Abuse/Abuse014_x264/f001305.png"
+    },
+    {
+      "kare_sirasi": 3,
+      "kare_no": 1350,
+      "pts_sn": 45.0,
+      "sha256": "efa97171ed69c4165ec141fecab91d6b15a56c815eb3402068e0c5818ad68380",
+      "dosya": "veri/kareler/Abuse/Abuse014_x264/f001350.png"
+    },
+    {
+      "kare_sirasi": 4,
+      "kare_no": 1380,
+      "pts_sn": 46.0,
+      "sha256": "2ab85bcb7167880866557e17141fd5d186ceeaf6cf8b1fbd640cab3c42938b1d",
+      "dosya": "veri/kareler/Abuse/Abuse014_x264/f001380.png"
+    },
+    {
+      "kare_sirasi": 5,
+      "kare_no": 1428,
+      "pts_sn": 47.6,
+      "sha256": "52619823c97643edecf9f81db31eb372ca4ceba5bf789ebb4dba7b02798d1492",
+      "dosya": "veri/kareler/Abuse/Abuse014_x264/f001428.png"
+    },
+    {
+      "kare_sirasi": 6,
+      "kare_no": 1440,
+      "pts_sn": 48.0,
+      "sha256": "2515e6460ed4a9736841dca5c3d9a48a0723fb77a52abb84fa964fa0947453a6",
+      "dosya": "veri/kareler/Abuse/Abuse014_x264/f001440.png"
+    },
+    {
+      "kare_sirasi": 7,
+      "kare_no": 1500,
+      "pts_sn": 50.0,
+      "sha256": "cbc32e1a60e29fe5c654ab3566b6d70cc3c95ac38409f91625ac16455d29a062",
+      "dosya": "veri/kareler/Abuse/Abuse014_x264/f001500.png"
+    }
+  ],
+  "manifest_dogrulama": {
+    "kare": 7,
+    "uyumlu": 7,
+    "durumlar": [
+      "UYUMLU",
+      "UYUMLU",
+      "UYUMLU",
+      "UYUMLU",
+      "UYUMLU",
+      "UYUMLU",
+      "UYUMLU"
+    ],
+    "tamam": true
+  },
+  "icerik_sha256": "93ad0f90b2d4eff41c1407b9b331127bc0fa7b25b1c339a0ad03bc7a46e5d17a",
+  "rapor_no": "AR-93AD0F90B2D4"
+}

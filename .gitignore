@@ -1,0 +1,12 @@
+# Yalnız kod ve belgeler depoya girer (beyaz liste).
+# Videolar, kanıt kareleri, klipler, katlar ve manifestler yerelde kalır:
+# boyut (~38 GB) ve UCF-Crime lisansı (yeniden dağıtım yok) nedeniyle.
+
+/*
+!/.gitignore
+!/*.md
+!/kod/
+!/raporlar/
+
+__pycache__/
+*.pyc

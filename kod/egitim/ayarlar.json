@@ -1,0 +1,52 @@
+{
+  "_aciklama": "Eğitim ve değerlendirme ayarlarının TEK kaynağı. Değiştirirsen yeni koşu klasörüne kopyası ve SHA-256'sı yazılır.",
+
+  "model_adi": "Qwen/Qwen3-VL-2B-Instruct",
+  "model_surumu": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "_model_surumu_not": "Hugging Face commit'i sabit: model sonradan güncellense de aynı ağırlıklar kullanılır (lisans Apache-2.0)",
+  "_model_kaynak": "Öneri formu [10] Qwen3-VL teknik raporu; H2 için 2B, H4 doğrulayıcı için 8B",
+
+  "tohum": 2026,
+  "kare_sayisi": 8,
+  "goruntu_piksel_en_fazla": 76800,
+  "_goruntu_not": "320x240 = 76800: kareler küçültülmez, büyütülmez; görüntü başına ~75 görsel token",
+  "en_fazla_gozlem": 6,
+
+  "qlora": {
+    "_kaynak": "Öneri formu [11] Dettmers vd. 2023: 4-bit NF4 + çift niceleme + LoRA",
+    "bit": 4,
+    "nicem_turu": "nf4",
+    "cift_niceleme": true,
+    "hesap_turu": "bfloat16",
+    "r": 16,
+    "alfa": 32,
+    "dropout": 0.05,
+    "hedef_moduller": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+
+  "egitim": {
+    "epoch": 3,
+    "ogrenme_orani": 0.0002,
+    "isinma_orani": 0.03,
+    "agirlik_azalmasi": 0.0,
+    "gradyan_biriktirme": 8,
+    "gradyan_kirpma": 1.0,
+    "en_fazla_token": 2048,
+    "erken_durma_sabri": 1,
+    "kayit_her_adim": 20,
+    "train_fark_ornek_sayisi": 84
+  },
+
+  "uretim": {
+    "en_fazla_yeni_token": 512,
+    "acgozlu": true
+  },
+
+  "olcum": {
+    "atif_tolerans_sn": 1.0,
+    "benzerlik_esigi": 0.2
+  },
+
+  "siniflar": ["Abuse", "Arrest", "Arson", "Assault", "Burglary", "Explosion", "Fighting",
+               "Normal", "RoadAccidents", "Robbery", "Shooting", "Shoplifting", "Stealing", "Vandalism"]
+}

@@ -1,0 +1,19 @@
+OLAY KLİBİ – HAM VİDEO SÜRESİ VE PTS ÖRTÜŞME KAYDI
+Kayıt: raporlar/ekler/olay_klibi_sure_pts_kaydi.csv (1216 klip)
+Kaynak: olay_klipleri/manifest_chain.jsonl (7c, 4 sınıf) + olay_klipleri/duzeltmeler/*_v2.jsonl (9 sınıf),
+        manifest/videolar.csv (süre), manifest/kareler.csv (kanıt karesi PTS).
+
+Tüm klipli suç videoları: 785 video, ham süre 29.06 sa, klip süresi 8.49 sa -> işlenen pay %29.2, atlanan %70.8
+Uzun videolar (>= 10 dk): 13 video, ham süre 6.14 sa, klip süresi 1.26 sa -> işlenen pay %20.5, atlanan %79.5
+
+Video sınırı dışına taşan klip: 0
+İçinde hiç kanıt karesi (PTS) olmayan klip: 0
+Klip süresi medyanı: 16.8 sn
+Resmî etiketi olan (test) klipler: 165; resmî aralıkla kesişen 134 (%81); örtüşme oranı medyanı 0.373 (resmî etiket yalnız sonradan ölçüm)
+
+En uzun 5 video:
+  Explosion046_x264: 78.8 dk, 31 klip, toplam 2921.2 sn (%61.76); aralıklar: 259.700-391.500, 418.300-537.900, 543.200-751.600, 754.100-782.800 ...
+  Arson019_x264: 70.3 dk, 1 klip, toplam 15.7 sn (%0.37); aralıklar: 409.700-425.400
+  Shoplifting014_x264: 37.1 dk, 1 klip, toplam 33.4 sn (%1.50); aralıklar: 1057.900-1091.300
+  Arrest047_x264: 35.0 dk, 2 klip, toplam 65.5 sn (%3.12); aralıklar: 866.100-901.700, 1796.000-1825.900
+  Burglary064_x264: 27.0 dk, 13 klip, toplam 712.0 sn (%43.93); aralıklar: 28.900-59.200, 81.800-164.600, 397.300-412.500, 463.900-475.300 ...
