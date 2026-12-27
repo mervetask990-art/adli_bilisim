@@ -5,23 +5,40 @@
 
 ## Proje ne yapıyor?
 
-Güvenlik kamerası kayıtlarını elle incelemek uzun sürer. Görsel-dil modelleri bu işi hızlandırabilir, ama videoda olmayan şeyleri de "görebilirler" (halüsinasyon). Adli bağlamda kaynağı gösterilemeyen tek bir ifade soruşturmayı yanlış yönlendirebilir.
+Güvenlik kamerası kayıtlarını elle incelemek uzun sürer. Yapay zekâ bu ön incelemeyi hızlandırabilir. Adli bağlamda ise kaynağı gösterilemeyen tek bir ifade soruşturmayı yanlış yönlendirebilir.
 
 Bu proje, UCF-Crime videolarını **13 suç sınıfı ve Normal** olarak sınıflandıran bir ön inceleme sistemi geliştiriyor. Sistem üç şey yapar:
-- **Kanıta bağlar:** Her ifadeyi kare numarası, zaman damgası (PTS) ve SHA-256 özeti ile kanıt karesine bağlar.
-- **Türkçe rapor üretir:** Rapor, gözlem ile yorumu ayıran ISO 21043-4 yapısındadır.
-- **Kararı uzmana bırakır:** Kanıtlayamadığı ifadeyi yazmaz; güveni düşük olduğunda **"Emin değilim"** der ve kararı uzmana bırakır.
+- **Kanıta bağlar:** Sonucu; kare numarası, zaman bilgisi ve SHA-256 özeti olan kanıt kareleriyle birlikte sunar.
+- **Türkçe rapor üretir:** Rapor kural tabanlıdır, cümleler yalnız ölçülen değerlerle doldurulur. ISO 21043-4 ilkeleri esas alınmıştır.
+- **Kararı uzmana bırakır:** Güveni düşük olduğunda **"Emin değilim"** der ve kararı uzmana bırakır.
+
+## Sonuç (test kümesi, yalnız bir kez açıldı)
+
+Seçilen model: dondurulmuş **CLIP ViT-B/16 + ViT-L/14 → BiLSTM + dikkat havuzlama** (4 kat × 3 başlangıç = 12 model).
+
+| Ölçüt | Test (4 kat ortalaması) | Hedef |
+|---|---|---|
+| Makro-F1 (14 sınıf) | **0,469 ± 0,025** | ≥ 0,25 |
+| 13 suç sınıfında doğruluk | **%46,5 ± 3,3** | ≥ %28,4 |
+| Top-2 doğruluğu | 0,658 | – |
+| İkili dengeli doğruluk (suç / Normal) | 0,839 | – |
+| Suçu Normal sanma | 19/624 (%3,0) | – |
+| Yanlış alarm | 14/48 (%29,2) | – |
+
+Ayrıntı: `sonuclar/TEST_OZETI.md`
 
 ## Hedefler ve durum
 
 | Hedef | İçerik | Durum |
 |---|---|---|
-| **H1** | Veri hazırlama, sızıntısız bölme, kanıt kareleri | **%100**: sızıntı 0, SHA-256 %100, UCA kapsaması %99,33, olay klibi doğruluğu %95 |
-| **H2** | Kanıt-önce sınıflandırma: Qwen3-VL-2B + QLoRA | %20: eğitim kodu ve test kilidi modelsiz sınandı; eğitim bekliyor |
-| **H3** | Türkçe adli rapor (ISO 21043-4) ve AGS metriği | %40: rapor üreticisi (9/9) ve AGS (13/13) testlerden geçti |
-| **H4** | Kalibrasyon, "Emin değilim", doğrulayıcı, Gradio demo | %20: kalibrasyon ve eşik kodu (12/12) testlerden geçti |
+| **H1** | Veri hazırlama, sızıntısız bölme, kanıt kareleri | Tamamlandı: SHA-256 %100, sızıntı 0, olay kapsaması %99,33 |
+| **H2** | Suç türü sınıflandırma | İki test hedefi de geçildi; 19 yöntem karşılaştırıldı |
+| **H3** | Türkçe adli rapor | PDF rapor üretiliyor; 50 raporun elle kontrolü yapılmadı |
+| **H4** | Kalibrasyon, "Emin değilim", arayüz | Gradio arayüzü çalışıyor, test ECE 0,104; %80 yanıtlama hedefine ulaşılamadı (%66,5) |
 
-Genel ilerleme %45. Ayrıntılar `YAPILANLAR_RAPORU.md`, `YAPILACAKLAR.md` ve `raporlar/Haftalik_Ilerleme_Raporu_Hafta1.pdf` dosyalarında.
+**Öneriye göre değişiklik:** Başlangıçta metin üreten bir görsel-dil modelinin ince ayarı planlanmıştı. Eldeki donanım ve süre nedeniyle CLIP + BiLSTM yapısına geçildi. İlk plana ait kodlar `kod/egitim/` içinde duruyor; sonuçlar bu kodla alınmadı.
+
+**Veri:** Orijinal UCF-Crime 1.900 video ve yaklaşık 96 GB'tır. Bu projede 1.048 video kullanıldı: 950 suç videosunun tamamı ve 98 Normal video.
 
 ## Yöntemin ana adımları
 
@@ -38,11 +55,9 @@ Genel ilerleme %45. Ayrıntılar `YAPILANLAR_RAPORU.md`, `YAPILACAKLAR.md` ve `r
    - Elle kontrolde doğruluk %74'ten %95'e çıkarıldı.
    - Uzun videoların boş kısımları işlenmedi: ham sürenin %71'i atlandı.
 5. **Kısayol (ezber) testi:** Dosya biçimi ve süre ipuçları giderildi. Yalnız süreyle tahmin şans düzeyinde: 0,537 (şans 0,50).
-6. **H2–H4 altyapısı:**
-   - QLoRA eğitim kodu
-   - Türkçe adli rapor üreticisi
-   - AGS = 0,4·(1−H) + 0,3·Z + 0,3·O
-   - ECE ve sıcaklık ölçekleme, seçici tahmin (SGR)
+6. **Model seçimi:** 19 yöntem aynı 4 bölmede, önceden yazılmış kuralla karşılaştırıldı (makro-F1 en az +0,03 ve 4 katın en az 3'ünde artış).
+7. **Kalibrasyon ve "Emin değilim":** T = 1,66 ve eşik = 0,357, yalnız doğrulama kümesinde belirlendi.
+8. **Tek seferlik test:** Kilit dosyasıyla korunur, ikinci kez çalışmaz.
 
 Her adımın dayandığı kaynaklar: `raporlar/Literatur_Dayanagi.md`.
 
@@ -50,16 +65,28 @@ Her adımın dayandığı kaynaklar: `raporlar/Literatur_Dayanagi.md`.
 
 ```
 kod/                 Veri hattı betikleri (adim1_… → olay_sure_kaydi.py)
-kod/egitim/          Qwen3-VL-2B + QLoRA eğitim ve değerlendirme (ayarlar.json tek ayar kaynağı)
-kod/rapor/           Türkçe adli rapor üreticisi (ISO 21043-4, delil manifestosu)
-kod/dogrulama/       AGS, Cohen κ, ECE, sıcaklık ölçekleme, "Emin değilim" eşiği
-raporlar/            Haftalık rapor, literatür dayanağı, doğrulama raporları, örnek adli rapor
-raporlar/ekler/      Olay klibi süre/PTS kaydı ve kural öncesi/sonrası karşılaştırması
+kod/alternatif/      CLIP + BiLSTM temel modeli
+kod/egitim/          Veri okuma ve bölme denetimi; ilk plandaki görsel-dil modelinin kodları (sonuçlarda kullanılmadı)
+kod/rapor/           İlk sürüm rapor üreticisi
+kod/dogrulama/       AGS, Cohen κ, ECE, sıcaklık ölçekleme
+bolme/               4 katlı bölme tablosu
+defterler/           Colab deney defterleri (çıktılarıyla)
+adli_arayuz/         Son model eğitimi, tek seferlik test, rapor üretici ve Gradio arayüzü
+sonuclar/            Test özeti
+raporlar/            Haftalık raporlar, literatür dayanağı, doğrulama raporları
 YAPILANLAR_RAPORU.md Adım adım yapılanlar, ölçümler ve kararlar
 YAPILACAKLAR.md      Kalan işler
 PLAN.md              Proje planı
 KOD_KURALLARI.md     Kod yazım ve sızıntı önleme kuralları
 ```
+
+## Çalıştırma
+
+1. `adli_arayuz/` klasörünü zip yapıp Google Drive'a yükleyin, `adli_arayuz/SON_ADIMLAR.ipynb` defterini Colab'da T4 GPU ile açın.
+2. Kurulum hücresini ve Adım 1'i (12 modelin eğitimi) çalıştırın.
+3. Adım 4 Gradio arayüzünü açar: video yüklenir; tahmin, kanıt kareleri ve PDF rapor oluşur.
+
+Eğitim için gereken kare paketi depoda yoktur, `kod/colab_paketi_hazirla.py` ile yerelde üretilir. Ayrıntılar: `adli_arayuz/OKU_BENI.md`
 
 Modelsiz öz sınamalar:
 
@@ -71,7 +98,7 @@ python kod/dogrulama/kalibrasyon.py --oz-sinama
 
 ## Videolar ve görüntüler neden bu depoda yok?
 
-Depoda **yalnız kod ve belgeler** var. Videolar, kanıt kareleri (PNG), olay klipleri, kat klasörleri ve büyük manifest dosyaları bilerek dışarıda bırakıldı (`.gitignore`). Nedenleri:
+Depoda **yalnız kod, defterler, bölme tablosu ve belgeler** var. Videolar, kanıt kareleri (PNG), olay klipleri, kat klasörleri ve büyük manifest dosyaları bilerek dışarıda bırakıldı (`.gitignore`). Nedenleri:
 
 1. **Lisans ve yeniden dağıtım:**
    - UCF-Crime videoları gerçek güvenlik kamerası kayıtlarıdır ve yalnız akademik amaçla kullanılabilir.
@@ -106,7 +133,7 @@ Depoda **yalnız kod ve belgeler** var. Videolar, kanıt kareleri (PNG), olay kl
 
 - W. Sultani, C. Chen, M. Shah, "Real-world anomaly detection in surveillance videos," CVPR 2018.
 - T. Yuan vd., "Towards surveillance video-and-language understanding," CVPR 2024 (UCA).
-- T. Dettmers vd., "QLoRA: Efficient finetuning of quantized LLMs," NeurIPS 2023.
+- A. Radford vd., "Learning transferable visual models from natural language supervision," ICML 2021 (CLIP).
 - C. Guo vd., "On calibration of modern neural networks," ICML 2017.
 - Y. Geifman, R. El-Yaniv, "Selective classification for deep neural networks," NeurIPS 2017.
 - ISO/IEC 27037:2012; ISO 21043-4:2025; NIST FIPS 180-4; SWGDE FFmpeg teknik notları.
