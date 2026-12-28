@@ -27,16 +27,18 @@ Seçilen model: dondurulmuş **CLIP ViT-B/16 + ViT-L/14 → BiLSTM + dikkat havu
 
 Ayrıntı: `sonuclar/TEST_OZETI.md`
 
+Makalelerdeki 3B evrişimli yaklaşımlar da aynı doğrulama bölmelerinde denendi (makro-F1: Maqsood ağ yapısı 0,115; C3D + en yakın komşu 0,183; R3D-18 0,287; seçilen model 0,517). Koşul farkları: `sonuclar/MAKALE_DENEMELERI.md`
+
 ## Hedefler ve durum
 
 | Hedef | İçerik | Durum |
 |---|---|---|
 | **H1** | Veri hazırlama, sızıntısız bölme, kanıt kareleri | Tamamlandı: SHA-256 %100, sızıntı 0, olay kapsaması %99,33 |
 | **H2** | Suç türü sınıflandırma | İki test hedefi de geçildi; 19 yöntem karşılaştırıldı |
-| **H3** | Türkçe adli rapor | PDF rapor üretiliyor; 50 raporun elle kontrolü yapılmadı |
-| **H4** | Kalibrasyon, "Emin değilim", arayüz | Gradio arayüzü çalışıyor, test ECE 0,104; %80 yanıtlama hedefine ulaşılamadı (%66,5) |
+| **H3** | Türkçe adli rapor | PDF rapor sabit şablonla üretiliyor; şablon 2 gerçek rapor üzerinde incelendi ve düzeltildi (planlanan 50 raporluk kontrol yerine) |
+| **H4** | Kalibrasyon, "Emin değilim", arayüz | Gradio arayüzü çalışıyor, test ECE 0,104; yanıtlama %66,5 (hedef %80'in altında; isabete öncelik verildi, yanıtlananlarda isabet %58,8) |
 
-**Öneriye göre değişiklik:** Başlangıçta metin üreten bir görsel-dil modelinin ince ayarı planlanmıştı. Eldeki donanım ve süre nedeniyle CLIP + BiLSTM yapısına geçildi. İlk plana ait kodlar `kod/egitim/` içinde duruyor; sonuçlar bu kodla alınmadı.
+**Öneriye göre değişiklik:** Başlangıçta gözlemlerini metin olarak yazan bir görsel-dil modelinin ince ayarı planlanmıştı. Eldeki donanım ve süre nedeniyle CLIP + BiLSTM yapısına geçildi. Yeni model metin yazmadığından AGS, κ ve halüsinasyon ölçüleri uygulanmadı. İlk plana ait kodlar `kod/egitim/` içinde duruyor; sonuçlar bu kodla alınmadı.
 
 **Veri:** Orijinal UCF-Crime 1.900 video ve yaklaşık 96 GB'tır. Bu projede 1.048 video kullanıldı: 950 suç videosunun tamamı ve 98 Normal video.
 
@@ -65,14 +67,14 @@ Her adımın dayandığı kaynaklar: `raporlar/Literatur_Dayanagi.md`.
 
 ```
 kod/                 Veri hattı betikleri (adim1_… → olay_sure_kaydi.py)
-kod/alternatif/      CLIP + BiLSTM temel modeli
+kod/alternatif/      CLIP + BiLSTM temel modeli; makalelerdeki 3B ağ denemeleri
 kod/egitim/          Veri okuma ve bölme denetimi; ilk plandaki görsel-dil modelinin kodları (sonuçlarda kullanılmadı)
 kod/rapor/           İlk sürüm rapor üreticisi
 kod/dogrulama/       AGS, Cohen κ, ECE, sıcaklık ölçekleme
 bolme/               4 katlı bölme tablosu
 defterler/           Colab deney defterleri (çıktılarıyla)
 adli_arayuz/         Son model eğitimi, tek seferlik test, rapor üretici ve Gradio arayüzü
-sonuclar/            Test özeti
+sonuclar/            Test özeti ve makale denemeleri
 raporlar/            Haftalık raporlar, literatür dayanağı, doğrulama raporları
 YAPILANLAR_RAPORU.md Adım adım yapılanlar, ölçümler ve kararlar
 YAPILACAKLAR.md      Kalan işler
